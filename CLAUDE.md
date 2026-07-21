@@ -12,14 +12,14 @@ A Claude Code marketplace whose single plugin, `shift-left-dev`, implements a 6-
 ## Local development
 
 ```bash
-claude --plugin-dir /path/to/my-claude-stuff
+claude --plugin-dir /path/to/my-copilot-stuff
 ```
 
 Or, from inside Claude Code, install via the marketplace:
 
 ```text
-/plugin marketplace add joemast/my-claude-stuff
-/plugin install shift-left-dev@my-claude-stuff
+/plugin marketplace add joemast/my-copilot-stuff
+/plugin install shift-left-dev@my-copilot-stuff
 ```
 
 ## Architecture: Commands → Subagents → Skills → Artifacts

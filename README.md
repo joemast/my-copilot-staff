@@ -26,14 +26,14 @@ All artifacts are stored in `my-specs/tasks/<short-name>/` with stage-numbered f
 This repo is itself a Claude Code marketplace. From inside Claude Code:
 
 ```text
-/plugin marketplace add <joemast/my-claude-staff.git>
-/plugin install shift-left-dev@my-claude-stuff
+/plugin marketplace add <joemast/my-copilot-stuff.git>
+/plugin install shift-left-dev@my-copilot-stuff
 ```
 
 For local development:
 
 ```bash
-claude --plugin-dir /path/to/my-claude-stuff
+claude --plugin-dir /path/to/my-copilot-stuff
 ```
 
 ## Copilot compatibility (workspace pack)

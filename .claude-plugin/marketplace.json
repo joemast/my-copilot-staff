@@ -1,5 +1,5 @@
 {
-  "name": "my-claude-stuff",
+  "name": "my-copilot-stuff",
   "metadata": {
     "description": "Experimental collection of Claude Code plugins, agents, prompts, and skills",
     "version": "0.1.1"
