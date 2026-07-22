@@ -5,8 +5,6 @@ argument-hint: "Describe the business idea or paste a Jira issue URL"
 agent: agent
 ---
 
-<!-- Copilot mapping note: this prompt is the Copilot-compatible port of commands/slt-01-kickoff.md. Delegate PM work to the `slt-pm` agent and Dev work to the `slt-dev` agent, and QA work to the `slt-qa` agent, in place of the original `Task` tool `subagent_type` calls. -->
-
 # Stage 01 — Kickoff
 
 Explore and collect the details of the business idea and its implementation. Produce structured kickoff artifacts in `my-specs/tasks/<short-name>/`.
@@ -25,7 +23,7 @@ flowchart TD
     C --> D
     D --> D2["Step 3: Resolve Self-Checkable Action Items<br/>(investigate code/docs · leave only human decisions)"]
     D2 --> E{🛑 Human Review}
-    E -->|All Clear| F[Kickoff Complete → proceed to /slt-02-focus]
+    E -->|All Clear| F[Kickoff Complete → proceed to slt-02-focus.prompt.md]
     E -->|Revise| G[Address Feedback]
     G --> B
     G --> C

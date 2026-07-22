@@ -5,8 +5,6 @@ argument-hint: "Provide the task short-name and optionally specify which checkli
 agent: agent
 ---
 
-<!-- Copilot mapping note: this prompt is the Copilot-compatible port of commands/slt-checklist.md. Delegate QA work to the `slt-qa` agent, in place of the original `Task` tool `subagent_type` calls. -->
-
 # Checklist Dispatcher
 
 Run the appropriate QA checklist based on the current task artifacts or a specific user request. This command detects which artifacts exist and selects the right checklist, or runs a specific one when the user asks.

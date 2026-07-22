@@ -5,8 +5,6 @@ argument-hint: "Provide the task short-name or path to the task directory. For n
 agent: agent
 ---
 
-<!-- Copilot mapping note: this prompt is the Copilot-compatible port of commands/slt.md. Wherever the original says "run /slt-0X-...", run the equivalent slt-0X prompt in this same chat. -->
-
 # Shift-Left Testing — Workflow Entrypoint
 
 This is the umbrella command for the Shift-Left Testing development workflow. It detects the current progress of a task and routes you to the appropriate stage, or starts a new task from scratch.
@@ -24,15 +22,17 @@ flowchart LR
     R --> Po["06 Polish<br/>/slt-06-polish"]
 ```
 
-| Stage | Command | Purpose |
-|-------|---------|---------|
-| 01 | `/slt-01-kickoff` | Explore business idea, define scope, run readiness checklist |
-| 02 | `/slt-02-focus` | Draft implementation, testing, and automation plans |
-| 03 | `/slt-03-plan` | Compile final implementation plan and task list |
-| 04 | `/slt-04-implement` | Execute implementation one stage at a time |
-| 05 | `/slt-05-review` | Developer code review + QA implementation check |
-| 06 | `/slt-06-polish` | Address follow-ups, confirm Definition of Done |
-| — | `/slt-checklist` | Run the appropriate checklist for the current stage |
+| Stage | Command | Prompt file | Purpose |
+|-------|---------|-------------|---------|
+| 01 | `/slt-01-kickoff` | [slt-01-kickoff.prompt.md](slt-01-kickoff.prompt.md) | Explore business idea, define scope, run readiness checklist |
+| 02 | `/slt-02-focus` | [slt-02-focus.prompt.md](slt-02-focus.prompt.md) | Draft implementation, testing, and automation plans |
+| 03 | `/slt-03-plan` | [slt-03-plan.prompt.md](slt-03-plan.prompt.md) | Compile final implementation plan and task list |
+| 04 | `/slt-04-implement` | [slt-04-implement.prompt.md](slt-04-implement.prompt.md) | Execute implementation one stage at a time |
+| 05 | `/slt-05-review` | [slt-05-review.prompt.md](slt-05-review.prompt.md) | Developer code review + QA implementation check |
+| 06 | `/slt-06-polish` | [slt-06-polish.prompt.md](slt-06-polish.prompt.md) | Address follow-ups, confirm Definition of Done |
+| — | `/slt-checklist` | [slt-checklist.prompt.md](slt-checklist.prompt.md) | Run the appropriate checklist for the current stage |
+
+Each row's prompt file is fully self-contained — when routing to a stage, run (or open and follow) the linked `.prompt.md` file directly; there is no need to consult any other file.
 
 ---
 
@@ -45,12 +45,12 @@ flowchart LR
 
 | Latest artifacts found | Current stage | Next action |
 |----------------------|---------------|-------------|
-| No task directory | Not started | Run `/slt-01-kickoff` |
-| `01-*.md` only | Kickoff done | Run `/slt-02-focus` (requires `01-kickoff-checklist.md` passed) |
-| `02-*.md` present | Focus done | Run `/slt-03-plan` (requires `02-focus-checklist.md` passed) |
-| `03-*.md` present | Plan done | Run `/slt-04-implement` (requires `03-plan-checklist.md` passed) |
-| `04-tasks-progress.md` present | Implementing | Check if all stages done, then `/slt-05-review` or continue `/slt-04-implement` |
-| `05-*.md` present | Review done | Run `/slt-06-polish` (requires `05-review-summary.md` passed) |
+| No task directory | Not started | Run [slt-01-kickoff.prompt.md](slt-01-kickoff.prompt.md) (`/slt-01-kickoff`) |
+| `01-*.md` only | Kickoff done | Run [slt-02-focus.prompt.md](slt-02-focus.prompt.md) (`/slt-02-focus`) (requires `01-kickoff-checklist.md` passed) |
+| `02-*.md` present | Focus done | Run [slt-03-plan.prompt.md](slt-03-plan.prompt.md) (`/slt-03-plan`) (requires `02-focus-checklist.md` passed) |
+| `03-*.md` present | Plan done | Run [slt-04-implement.prompt.md](slt-04-implement.prompt.md) (`/slt-04-implement`) (requires `03-plan-checklist.md` passed) |
+| `04-tasks-progress.md` present | Implementing | Check if all stages done, then [slt-05-review.prompt.md](slt-05-review.prompt.md) (`/slt-05-review`) or continue [slt-04-implement.prompt.md](slt-04-implement.prompt.md) (`/slt-04-implement`) |
+| `05-*.md` present | Review done | Run [slt-06-polish.prompt.md](slt-06-polish.prompt.md) (`/slt-06-polish`) (requires `05-review-summary.md` passed) |
 | `06-done-checklist.md` present | Polish done | Feature may be complete — verify (`06-done-checklist.md` passed) |
 
 3. **Checklist gate**: Before suggesting the next stage, verify that the checklist for the completed stage exists and has all items marked as passed (all checklist items show `[x]`):
@@ -63,7 +63,7 @@ flowchart LR
    | Review | `05-review-summary.md` |
    | Polish | `06-done-checklist.md` |
 
-   - If the checklist is missing or has unchecked items, **automatically run `/slt-checklist`** for the current stage to generate or refresh the checklist.
+   - If the checklist is missing or has unchecked items, **automatically run [slt-checklist.prompt.md](slt-checklist.prompt.md)** (`/slt-checklist`) for the current stage to generate or refresh the checklist.
 
 4. Tell the user what stage they're at and suggest the next command
 5. If the user confirms, run the suggested workflow stage inline
@@ -71,7 +71,7 @@ flowchart LR
 ### If the user describes a new business idea
 
 1. There is no existing task directory — start from the beginning
-2. Run `/slt-01-kickoff` with the provided business idea
+2. Run [slt-01-kickoff.prompt.md](slt-01-kickoff.prompt.md) (`/slt-01-kickoff`) with the provided business idea
 
 ### If the user asks for a specific stage
 
@@ -104,10 +104,11 @@ All task artifacts are stored in `my-specs/tasks/<short-name>/` with stage-numbe
 - Never skip stages silently — warn if artifacts are missing
 - Each stage can be stopped and resumed independently
 - The user can always ask to re-run a previous stage or run a specific checklist
-- Use `/slt-checklist` to run a standalone QA check at any point
+- Use [slt-checklist.prompt.md](slt-checklist.prompt.md) (`/slt-checklist`) to run a standalone QA check at any point
+- Every stage prompt is self-contained: when routing to a stage, run its `.prompt.md` file directly rather than looking elsewhere for instructions
 
 ---
 
-## Copilot Delegation Mapping
+## Delegation Mapping
 
-The original Claude command delegates to subagents via the `Task` tool with `subagent_type: pm | dev | qa`. In this Copilot port, delegate the equivalent work to the custom agents `slt-pm`, `slt-dev`, and `slt-qa` respectively (see `.github/agents/`).
+Delegate work to the custom agents `slt-pm`, `slt-dev`, and `slt-qa` (defined in `.github/agents/`) according to each stage's Steps section — `slt-pm` for product/requirements work, `slt-dev` for codebase/implementation/review work, `slt-qa` for checklists and test design.

@@ -5,8 +5,6 @@ argument-hint: "Provide the task short-name to locate the implementation plan"
 agent: agent
 ---
 
-<!-- Copilot mapping note: this prompt is the Copilot-compatible port of commands/slt-04-implement.md. Delegate Dev work to the `slt-dev` agent, in place of the original `Task` tool `subagent_type` calls. -->
-
 # Stage 04 — Implement
 
 Execute the remaining implementation stages from the approved plan one stage at a time, committing each stage as it completes. Once all stages are done, deploy the changes to the dev environment for testing, then report the outcome for a single human review at the end.
@@ -22,7 +20,7 @@ Check that the following files exist before starting:
 - `my-specs/tasks/<short-name>/03-implementation-plan.md`
 - `my-specs/tasks/<short-name>/03-tasks.md`
 
-If either is missing, stop and tell the user to run `/slt-03-plan` first.
+If either is missing, stop and tell the user to run [slt-03-plan.prompt.md](slt-03-plan.prompt.md) (`/slt-03-plan`) first.
 
 If `my-specs/tasks/<short-name>/04-tasks-progress.md` does not yet exist, copy `03-tasks.md` to `04-tasks-progress.md`. This copy serves as the working checklist — mark tasks done here as stages are completed.
 
@@ -38,7 +36,7 @@ Then read:
 ```mermaid
 flowchart TD
     A[Check Prerequisites] --> A2{Files exist?}
-    A2 -->|No| A3[Stop — run /slt-03-plan first]
+    A2 -->|No| A3[Stop — run slt-03-plan.prompt.md first]
     A2 -->|Yes| A4[Copy 03-tasks.md → 04-tasks-progress.md<br/>if not already present]
     A4 --> B[Identify Next Unfinished Stage]
     B --> C{All Stages Done?}
@@ -49,7 +47,7 @@ flowchart TD
     G --> B
     C -->|Yes| DEP["Deploy to dev environment for testing<br/>"]
     DEP --> H{🛑 Human Review}
-    H -->|Approved| J[Implementation Complete → proceed to /slt-05-review]
+    H -->|Approved| J[Implementation Complete → proceed to slt-05-review.prompt.md]
     H -->|Issues Found| K[Address Issues]
     K --> B
 ```
@@ -91,7 +89,7 @@ If no dev-environment sync is configured or the skill is unavailable, do not blo
 
 ### Step 4 — Final Review
 
-**🛑 Checkpoint:** Present the overall implementation result to the user: what was built across all stages, the per-stage commits made, which checks/tests passed, the dev-environment deployment outcome, and any blockers or open questions. The user decides whether to proceed to review (`/slt-05-review`) or address issues first.
+**🛑 Checkpoint:** Present the overall implementation result to the user: what was built across all stages, the per-stage commits made, which checks/tests passed, the dev-environment deployment outcome, and any blockers or open questions. The user decides whether to proceed to review ([slt-05-review.prompt.md](slt-05-review.prompt.md), `/slt-05-review`) or address issues first.
 
 ---
 

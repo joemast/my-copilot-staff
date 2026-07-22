@@ -5,8 +5,6 @@ argument-hint: "Provide the task short-name to locate the kickoff artifacts"
 agent: agent
 ---
 
-<!-- Copilot mapping note: this prompt is the Copilot-compatible port of commands/slt-02-focus.md. Delegate Dev work to the `slt-dev` agent and QA work to the `slt-qa` agent, in place of the original `Task` tool `subagent_type` calls. -->
-
 # Stage 02 — Focus
 
 This stage is to focus on preparing for the implementation, basing on the refined requirements. Build draft plans for implementation, testing, and test automation, then verify that the drafts are consistent before the final plan is compiled.
@@ -23,7 +21,7 @@ Read the following files before starting:
 - `my-specs/tasks/<short-name>/01-implementation-scope.md`
 - `my-specs/tasks/<short-name>/01-kickoff-checklist.md`
 
-If any of these are missing, stop and tell the user to run `/slt-01-kickoff` first.
+If any of these are missing, stop and tell the user to run [slt-01-kickoff.prompt.md](slt-01-kickoff.prompt.md) (`/slt-01-kickoff`) first.
 
 ---
 
@@ -36,7 +34,7 @@ flowchart TD
     D --> F["Step 3: Automation Plan<br/>(slt-dev agent · dev-prepare-automation-plan)"]
     F --> H["Step 4: Plans Consistency Check<br/>(slt-qa agent · qa-check-plans-consistency)"]
     H --> I{🛑 Human Review}
-    I -->|All Clear| J[Focus Complete → proceed to /slt-03-plan]
+    I -->|All Clear| J[Focus Complete → proceed to slt-03-plan.prompt.md]
     I -->|Revise| K[Address Feedback]
     K --> B
 ```

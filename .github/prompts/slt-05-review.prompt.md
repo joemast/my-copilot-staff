@@ -5,8 +5,6 @@ argument-hint: "Provide the task short-name to locate the implementation artifac
 agent: agent
 ---
 
-<!-- Copilot mapping note: this prompt is the Copilot-compatible port of commands/slt-05-review.md. Delegate Dev work to the `slt-dev` agent and QA work to the `slt-qa` agent, in place of the original `Task` tool `subagent_type` calls. -->
-
 # Stage 05 — Review
 
 Run a developer code review and a QA implementation-result check on the delivered work, then present consolidated findings to the user.
@@ -23,7 +21,7 @@ Read the following files before starting:
 - `my-specs/tasks/<short-name>/03-tasks.md`
 - All `my-specs/tasks/<short-name>/04-tasks-progress.md` files
 
-**Checkpoint**: If the implementation plan or task progress files are missing, stop and tell the user to run earlier stages first.
+**Checkpoint**: If the implementation plan or task progress files are missing, stop and tell the user to run [slt-03-plan.prompt.md](slt-03-plan.prompt.md) (`/slt-03-plan`) and [slt-04-implement.prompt.md](slt-04-implement.prompt.md) (`/slt-04-implement`) first.
 
 Additionally, gather the current code evidence:
 - Current branch, changes (whether staged or unstaged) or PR diff for the implemented work
@@ -40,8 +38,8 @@ flowchart TD
     C --> D["Step 2: QA Implementation Result Check<br/>(slt-qa agent · qa-check-implementation-result)"]
     D --> E[Consolidate Findings]
     E --> F{🛑 Human Review}
-    F -->|All Clear| G[Review Complete → proceed to /slt-06-polish]
-    F -->|Blocking Issues| H[Fix Issues → re-run /slt-05-review]
+    F -->|All Clear| G[Review Complete → proceed to slt-06-polish.prompt.md]
+    F -->|Blocking Issues| H[Fix Issues → re-run slt-05-review.prompt.md]
 ```
 
 ---
@@ -86,8 +84,8 @@ Combine the developer review and QA check into a review summary:
 Save the result as `my-specs/tasks/<short-name>/05-review-summary.md`. Treat it as a checklist: set `[x]` for items that are done and `[ ]` for items to be done.
 
 **🛑 Checkpoint:** Present the consolidated review to the user. The user decides whether to:
-- Fix blocking issues and re-run `/slt-05-review`
-- Accept the findings and proceed to `/slt-06-polish`
+- Fix blocking issues and re-run [slt-05-review.prompt.md](slt-05-review.prompt.md) (`/slt-05-review`)
+- Accept the findings and proceed to [slt-06-polish.prompt.md](slt-06-polish.prompt.md) (`/slt-06-polish`)
 
 ---
 

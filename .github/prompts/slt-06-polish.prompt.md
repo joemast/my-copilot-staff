@@ -5,8 +5,6 @@ argument-hint: "Provide the task short-name to locate the review artifacts"
 agent: agent
 ---
 
-<!-- Copilot mapping note: this prompt is the Copilot-compatible port of commands/slt-06-polish.md. Delegate Dev work to the `slt-dev` agent and QA work to the `slt-qa` agent, in place of the original `Task` tool `subagent_type` calls. -->
-
 # Stage 06 — Polish
 
 Address review follow-ups, complete any remaining work, and run the Definition of Done checklist to confirm the feature is ready to close.
@@ -23,7 +21,7 @@ Read the following files before starting:
 - `my-specs/tasks/<short-name>/03-tasks.md`
 - `my-specs/tasks/<short-name>/05-review-summary.md`
 
-If review artifacts are missing, stop and tell the user to run `/slt-05-review` first.
+If review artifacts are missing, stop and tell the user to run [slt-05-review.prompt.md](slt-05-review.prompt.md) (`/slt-05-review`) first.
 
 ---
 
@@ -34,7 +32,7 @@ flowchart TD
     A[Read Review Artifacts] --> B[Step 1: Triage Review Findings]
     B --> C{Blocking Items?}
     C -->|Yes| D["Step 2: Address Blocking Items<br/>(slt-dev agent · dev-implement)"]
-    D --> E[Re-run /slt-05-review if needed]
+    D --> E[Re-run slt-05-review.prompt.md if needed]
     C -->|No| F[Step 3: Address Non-Blocking Follow-ups]
     E --> F
     F --> G["Step 4: Definition of Done Check<br/>(slt-qa agent · qa-check-definition-of-done)"]
@@ -69,7 +67,7 @@ If there are blocking findings, delegate to the `slt-dev` agent (Senior Full-Sta
 Address the following blocking review findings.
 ```
 
-After fixes are applied, suggest the user re-run `/slt-05-review` to verify the fixes if the changes are substantial.
+After fixes are applied, suggest the user re-run [slt-05-review.prompt.md](slt-05-review.prompt.md) (`/slt-05-review`) to verify the fixes if the changes are substantial.
 
 **🛑 Checkpoint:** Confirm all blocking items are resolved. Present the fixes to the user.
 

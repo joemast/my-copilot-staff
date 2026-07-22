@@ -5,8 +5,6 @@ argument-hint: "Provide the task short-name to locate the planning artifacts"
 agent: agent
 ---
 
-<!-- Copilot mapping note: this prompt is the Copilot-compatible port of commands/slt-03-plan.md. Delegate Dev work to the `slt-dev` agent and QA work to the `slt-qa` agent, in place of the original `Task` tool `subagent_type` calls. -->
-
 # Stage 03 — Plan
 
 Compile the approved planning drafts into the final implementation plan with an executable task list, then verify the plan is ready for implementation.
@@ -27,7 +25,7 @@ Check the existence of the following files before starting:
 - `my-specs/tasks/<short-name>/02-automation-plan.md`
 - `my-specs/tasks/<short-name>/02-focus-checklist.md`
 
-If any of these are missing, stop and tell the user to run the earlier workflow stages first.
+If any of these are missing, stop and tell the user to run the earlier workflow stages first: [slt-01-kickoff.prompt.md](slt-01-kickoff.prompt.md) (`/slt-01-kickoff`) then [slt-02-focus.prompt.md](slt-02-focus.prompt.md) (`/slt-02-focus`).
 
 ## Planning Artifacts
 
@@ -45,7 +43,7 @@ flowchart TD
     A[Read All Planning Artifacts] --> B["Step 1: Compile Final Plan + Tasks<br/>(slt-dev agent · dev-prepare-implementation-plan)"]
     B --> D["Step 2: Plan Verification<br/>(slt-qa agent · qa-check-implementation-plan)"]
     D --> E{🛑 Human Review}
-    E -->|All Clear| F[Plan Complete → proceed to /slt-04-implement]
+    E -->|All Clear| F[Plan Complete → proceed to slt-04-implement.prompt.md]
     E -->|Revise| G[Address Feedback]
     G --> B
 ```
