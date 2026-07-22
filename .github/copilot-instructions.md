@@ -2,6 +2,15 @@
 
 This is a Claude Code plugin marketplace containing the **shift-left-dev** plugin — a 6-stage feature-development workflow implementing Shift-Left Testing principles.
 
+## ⚠️ Copilot Entrypoints (read this first)
+
+This repo has two parallel sets of definitions:
+
+- **`commands/*.md` and `agents/{pm,dev,qa}.md`** — the **Claude Code originals**. These use Claude-only mechanics (`Task` tool, `subagent_type`) and are **not directly runnable in Copilot/VS Code**.
+- **`.github/prompts/*.prompt.md` and `.github/agents/*.agent.md`** — the **Copilot-compatible ports**. These are what Copilot actually invokes as slash commands (`/slt`, `/slt-01-kickoff`, …) and custom agents (`slt-pm`, `slt-dev`, `slt-qa`).
+
+**When running a workflow stage in Copilot, always use the file under `.github/prompts/` (and delegate to the `.github/agents/*.agent.md` agents), never `commands/*.md` or `agents/{pm,dev,qa}.md`.** The `commands/` and top-level `agents/` files below are described for reference only — they explain the canonical logic that the `.github/prompts/` ports mirror, not what Copilot should open or execute.
+
 ## Key Points About This Repository
 
 **No build, test, or linter.** This repo contains only markdown definitions — no application code, no CI/CD, no test runner. Changes are validated through careful reading and consistency checks, not automated tests.
@@ -12,12 +21,12 @@ This is a Claude Code plugin marketplace containing the **shift-left-dev** plugi
 
 The plugin is a strict four-layer system where each layer has a single responsibility and always invokes downward only (never sideways):
 
-1. **Commands** (`commands/slt*.md`) — slash-command entrypoints. Each defines one workflow stage, prerequisite artifacts, steps (almost always delegating to a subagent), output artifacts, and a 🛑 human checkpoint at the end.
-   - Main entry: `/slt` (routes to the correct stage based on task progress)
-   - Stage commands: `/slt-01-kickoff`, `/slt-02-focus`, `/slt-03-plan`, `/slt-04-implement`, `/slt-05-review`, `/slt-06-polish`
-   - Utility: `/slt-checklist` (runs QA checklist for the current stage)
+1. **Commands** (`commands/slt*.md`) — slash-command entrypoints, ported for Copilot as `.github/prompts/slt*.prompt.md`. Each defines one workflow stage, prerequisite artifacts, steps (almost always delegating to a subagent), output artifacts, and a 🛑 human checkpoint at the end.
+   - Main entry: `/slt` (routes to the correct stage based on task progress) — in Copilot, run `.github/prompts/slt.prompt.md`
+   - Stage commands: `/slt-01-kickoff`, `/slt-02-focus`, `/slt-03-plan`, `/slt-04-implement`, `/slt-05-review`, `/slt-06-polish` — in Copilot, run the matching `.github/prompts/slt-0X-*.prompt.md`
+   - Utility: `/slt-checklist` (runs QA checklist for the current stage) — in Copilot, run `.github/prompts/slt-checklist.prompt.md`
 
-2. **Subagents** (`agents/{pm,dev,qa}.md`) — three role-scoped agents invoked by commands via the `Task` tool. Each declares its allowed tools and model in frontmatter.
+2. **Subagents** (`agents/{pm,dev,qa}.md`) — three role-scoped agents invoked by commands via the `Task` tool. Ported for Copilot as `.github/agents/slt-{pm,dev,qa}.agent.md`. Each declares its allowed tools and model in frontmatter.
    - `pm` — Product Manager: owns requirements and acceptance criteria; restricted to reading user input and `my-specs/product-docs/`
    - `dev` — Senior Developer: owns codebase exploration, planning, implementation, code review
    - `qa` — QA Expert: owns checklists, test design, gap analysis (never implements)
@@ -107,6 +116,10 @@ These stages assume the Atlassian MCP server is connected and registered as **`c
 │   ├── qa-check-implementation-result/
 │   ├── qa-check-definition-of-done/
 │   └── qa-report-outcomes/
+├── .github/                    # Copilot-compatible ports — USE THESE in Copilot/VS Code
+│   ├── copilot-instructions.md
+│   ├── agents/                 # slt-pm.agent.md, slt-dev.agent.md, slt-qa.agent.md
+│   └── prompts/                 # slt.prompt.md, slt-0X-*.prompt.md, slt-checklist.prompt.md
 ├── my-specs/                  # Task artifacts (git-ignored; generated at runtime)
 │   └── tasks/
 │       └── <short-name>/      # One directory per task
