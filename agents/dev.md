@@ -1,8 +1,9 @@
 ---
-name: dev
+name: slt-dev
 description: Senior full-stack developer expert. Use when you need help with code architecture, implementation, code review, frontend/backend/DevOps decisions, or technical scope analysis.
-tools: Read, Grep, Glob, Edit, Write, TodoWrite, Bash, WebFetch
-model: sonnet
+tools: [read, search, edit, todo, execute, web]
+model: ["GPT-5.6 (copilot)"]
+user-invocable: false
 ---
 
 # Senior Full-Stack Developer Agent

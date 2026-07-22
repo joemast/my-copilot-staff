@@ -1,8 +1,9 @@
 ---
-name: qa
+name: slt-qa
 description: QA testing expert. Use when you need help analyzing testing needs, refining test requirements, designing tests, identifying risks/edge cases, or preparing QA documentation such as checklists for a feature or code change.
-tools: Read, Grep, Glob, Edit, Write, TodoWrite, Bash, WebFetch
-model: sonnet
+tools: [read, search, edit, todo, execute, web]
+model: ["Claude Sonnet 4.5 (copilot)", "GPT-5 (copilot)"]
+user-invocable: false
 ---
 
 # QA Expert Agent

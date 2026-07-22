@@ -1,8 +1,9 @@
 ---
-name: pm
+name: slt-pm
 description: Product Manager expert. Use when you need to clarify product functionality, customer needs, business requirements, or acceptance criteria from supplied documentation and the user's request.
-tools: Read, Grep, Glob, Edit, Write, TodoWrite, mcp__claude_ai_Atlassian__getAccessibleAtlassianResources, mcp__claude_ai_Atlassian__getJiraIssue, mcp__claude_ai_Atlassian__getJiraIssueRemoteIssueLinks, mcp__claude_ai_Atlassian__searchJiraIssuesUsingJql, mcp__claude_ai_Atlassian__getConfluencePage, mcp__claude_ai_Atlassian__fetch
-model: sonnet
+tools: [read, search, edit, todo, atlassian/*] # atlassian/* maps Claude's mcp__claude_ai_Atlassian__* tools — adjust the server name to match your registered Atlassian MCP server
+model: ["Claude Sonnet 4.5 (copilot)", "GPT-5 (copilot)"]
+user-invocable: false
 ---
 
 # Product Manager Agent
